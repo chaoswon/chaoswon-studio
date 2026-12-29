@@ -41,7 +41,7 @@ export const SITE_PROFILE: SiteProfile = {
       status: 'live',
       tags: ['微信小程序', 'Web 系统桌面', 'ICS 日历订阅'],
       href: '/fancydays',
-      icon: '/favicon.png',
+      icon: '/portal-static/favicon.png',
       actionLabel: '打开桌面',
     },
     {

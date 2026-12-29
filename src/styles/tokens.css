@@ -1,0 +1,325 @@
+/* FancyDays Warm-Paper Design System (Personal Portal) */
+:root {
+  --fd-ink: #4f3e32;
+  --fd-muted: #705846;
+  --fd-page-bg: #fff8ee;
+  --fd-glass: #fffdf7;
+  --fd-field: #fffdf7;
+  --fd-line: #e6d3be;
+  --fd-shadow: #eaddcc;
+  --fd-accent: #844e45;
+  --fd-soft: #f5ded5;
+  --fd-warm-soft-bg: #f7e9db;
+  --fd-stamp-bg: #eaf0df;
+  --fd-season-ink: #49603f;
+
+  --fd-font-cute: 'FDKuaiLe', 'Yuanti SC', 'STYuanti-SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --fd-font-serif: 'Songti SC', 'STSong', 'Noto Serif SC', Georgia, serif;
+  --fd-font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+@font-face {
+  font-family: 'FDKuaiLe';
+  src: url('/fonts/zcoolkuaile.ttf') format('truetype');
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--fd-page-bg);
+  color: var(--fd-ink);
+  font-family: var(--fd-font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse at 95% 4%, rgba(234, 240, 223, 0.6), transparent 44%),
+    radial-gradient(ellipse at 4% 82%, rgba(245, 222, 213, 0.4), transparent 40%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.fd-cute {
+  font-family: var(--fd-font-cute);
+}
+
+.fd-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--fd-accent);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.14s ease;
+}
+
+.fd-btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.fd-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.fd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fd-pill-season {
+  background: var(--fd-stamp-bg);
+  color: var(--fd-season-ink);
+}
+
+.fd-pill-muted {
+  background: var(--fd-warm-soft-bg);
+  color: var(--fd-muted);
+}
+
+/* Personal Portal (/) — Direction 1 Literary Directory */
+.fd-portal-wrap {
+  min-height: 100vh;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 56px 32px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.fd-portal-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--fd-line);
+}
+
+.fd-portal-domain {
+  font-family: var(--fd-font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.fd-portal-date {
+  font-size: 13px;
+  color: var(--fd-muted);
+}
+
+.fd-portal-hero {
+  padding: 80px 0 68px;
+}
+
+.fd-portal-name {
+  font-family: var(--fd-font-serif);
+  font-size: clamp(38px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 18px;
+  letter-spacing: -0.02em;
+}
+
+.fd-portal-bio {
+  font-size: clamp(18px, 2.2vw, 22px);
+  color: var(--fd-muted);
+  max-width: 540px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.fd-works-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--fd-ink);
+}
+
+.fd-works-title {
+  font-family: var(--fd-font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.fd-works-count {
+  font-size: 13px;
+  color: var(--fd-muted);
+}
+
+.fd-work-row {
+  display: grid;
+  grid-template-columns: 210px 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--fd-line);
+}
+
+.fd-work-row-live {
+  cursor: pointer;
+}
+
+.fd-work-row-live:hover .fd-work-cta {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.fd-work-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.fd-work-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  border: 1px solid var(--fd-line);
+  box-shadow: 0 3px 0 var(--fd-shadow);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--fd-glass);
+}
+
+.fd-work-icon-placeholder {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  border: 1px dashed var(--fd-line);
+  background: var(--fd-warm-soft-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fd-muted);
+  flex-shrink: 0;
+}
+
+.fd-work-title {
+  font-size: 22px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.fd-work-title-muted {
+  font-family: var(--fd-font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--fd-muted);
+  margin: 0;
+}
+
+.fd-work-sub {
+  font-size: 13px;
+  color: var(--fd-muted);
+  margin-top: 2px;
+}
+
+.fd-work-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.fd-work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.fd-work-cta {
+  min-height: 44px;
+  padding: 0 20px;
+  box-shadow: 0 3px 0 #5f352e;
+  white-space: nowrap;
+}
+
+.fd-portal-footer {
+  padding-top: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--fd-muted);
+}
+
+.fd-portal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.fd-portal-link {
+  color: var(--fd-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--fd-line);
+}
+
+@media (max-width: 767px) {
+  html,
+  body {
+    font-size: 16px;
+  }
+
+  .fd-portal-wrap {
+    padding: 32px 20px 36px;
+  }
+
+  .fd-portal-hero {
+    padding: 48px 0 44px;
+  }
+
+  .fd-work-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 22px 0;
+  }
+
+  .fd-work-cta {
+    width: 100%;
+    min-height: 46px;
+  }
+}

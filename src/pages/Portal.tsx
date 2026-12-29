@@ -1,18 +1,19 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { publicApi } from '../../api/endpoints';
-import type { AlmanacData } from '../../api/types';
-import { SITE_PROFILE } from '../../site/profile';
-import { shanghaiToday } from '../../utils/date';
+import { fetchAlmanac, type AlmanacData } from '../api/almanac';
+import { SITE_PROFILE } from '../site/profile';
+import { shanghaiToday } from '../utils/date';
+
+function resolveWorkHref(href: string): string {
+  if (href === '/fancydays') return __FANCYDAYS_URL__;
+  return href;
+}
 
 export function Portal() {
-  const navigate = useNavigate();
   const [almanac, setAlmanac] = useState<AlmanacData | null>(null);
 
   useEffect(() => {
     let active = true;
-    publicApi
-      .getAlmanac()
+    fetchAlmanac()
       .then((res) => {
         if (active) setAlmanac(res);
       })
@@ -50,11 +51,12 @@ export function Portal() {
 
           {SITE_PROFILE.works.map((work) => {
             const isLive = work.status === 'live' && Boolean(work.href);
+            const href = work.href ? resolveWorkHref(work.href) : undefined;
             return (
               <article
                 key={work.slug}
                 className={`fd-work-row${isLive ? ' fd-work-row-live' : ''}`}
-                onClick={isLive && work.href ? () => navigate(work.href!) : undefined}
+                onClick={isLive && href ? () => { window.location.href = href; } : undefined}
               >
                 <div className="fd-work-brand">
                   {work.icon ? (
@@ -91,10 +93,10 @@ export function Portal() {
                 </div>
 
                 <div onClick={(e) => e.stopPropagation()}>
-                  {isLive && work.href ? (
-                    <Link to={work.href} className="fd-btn-primary fd-work-cta">
+                  {isLive && href ? (
+                    <a href={href} className="fd-btn-primary fd-work-cta">
                       {work.actionLabel || '打开作品'}
-                    </Link>
+                    </a>
                   ) : (
                     <span className="fd-pill fd-pill-muted">筹备中</span>
                   )}
