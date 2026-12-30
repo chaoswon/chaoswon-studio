@@ -2,6 +2,8 @@
 
 [chaoswon.club](https://chaoswon.club/) 的个人主页与作品目录，使用 React、TypeScript 和 Vite 构建。个人简介、作品和联系方式在 [src/site/profile.ts](src/site/profile.ts) 中维护。
 
+作品目录中的「塑迹」链接到 `/suji`，页面提供正式微信小程序扫码入口，并可用示例数据查看训练计划、组次记录和体态变化。
+
 ## 本地开发
 
 ```bash
@@ -11,6 +13,8 @@ npm run dev
 
 - 开发服务固定运行在 `http://127.0.0.1:5175`。
 - `VITE_FANCYDAYS_URL`：FancyDays 入口地址。本地开发默认 `http://127.0.0.1:5174/fancydays`，生产构建默认 `/fancydays`。
+- `VITE_STOCK_ANALYSIS_URL`：仙女座量化终端（stock-analysis 独立站）入口地址，默认 `https://stock.chaoswon.club`。
+- `VITE_BEST_WISHES_URL`：Starlit Gift（best-wishes 数字圣诞礼物单页）入口地址，默认 `https://best-wishes.chaoswon.club`。
 - `VITE_API_TARGET`：开发服务器 `/api`、`/fonts` 的代理目标，默认 `http://127.0.0.1:3010`。
 - 页面顶部历法信息来自 `/api/almanac`，接口不可用时显示上海时区的公历日期。字体从 `/fonts/zcoolkuaile.ttf` 加载，浏览器可回退到系统字体。
 

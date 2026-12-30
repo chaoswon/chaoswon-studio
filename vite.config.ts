@@ -10,6 +10,12 @@ export default defineConfig(({ mode }) => ({
     __FANCYDAYS_URL__: JSON.stringify(
       process.env.VITE_FANCYDAYS_URL || (mode === 'development' ? 'http://127.0.0.1:5174/fancydays' : '/fancydays'),
     ),
+    __STOCK_ANALYSIS_URL__: JSON.stringify(
+      process.env.VITE_STOCK_ANALYSIS_URL || 'https://stock.chaoswon.club',
+    ),
+    __BEST_WISHES_URL__: JSON.stringify(
+      process.env.VITE_BEST_WISHES_URL || 'https://best-wishes.chaoswon.club',
+    ),
   },
   build: {
     assetsDir: 'portal-assets',

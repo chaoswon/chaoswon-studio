@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0faff"/>
+      <stop offset="45%" stop-color="#36c5f5"/>
+      <stop offset="100%" stop-color="#0e7fb8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="armA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="armB" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- outer glow disc -->
+  <circle cx="32" cy="32" r="30" fill="url(#core)" opacity="0.28"/>
+
+  <!-- spiral arms: two offset logarithmic-ish arcs -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M32 32 C 30 24, 36 16, 45 14 C 53 12.5, 59 17, 60 24"
+          stroke="url(#armA)" stroke-width="3.4" opacity="0.9"/>
+    <path d="M32 32 C 34 40, 28 48, 19 50 C 11 51.5, 5 47, 4 40"
+          stroke="url(#armB)" stroke-width="3.4" opacity="0.9"/>
+    <path d="M32 32 C 27 33, 21 30, 19 24 C 17.5 18, 21 12, 27 10"
+          stroke="url(#armB)" stroke-width="2.1" opacity="0.55"/>
+    <path d="M32 32 C 37 31, 43 34, 45 40 C 46.5 46, 43 52, 37 54"
+          stroke="url(#armA)" stroke-width="2.1" opacity="0.55"/>
+  </g>
+
+  <!-- star core -->
+  <circle cx="32" cy="32" r="3.2" fill="#eafcff"/>
+  <circle cx="32" cy="32" r="6" fill="url(#core)"/>
+
+  <!-- satellite stars -->
+  <circle cx="50" cy="20" r="1.1" fill="#7dd3fc"/>
+  <circle cx="14" cy="44" r="0.9" fill="#a5b4fc"/>
+  <circle cx="55" cy="38" r="0.8" fill="#7dd3fc" opacity="0.8"/>
+  <circle cx="10" cy="22" r="0.8" fill="#a5b4fc" opacity="0.7"/>
+</svg>
