@@ -16,7 +16,7 @@ npm run dev
 - `VITE_STOCK_ANALYSIS_URL`：仙女座量化终端（stock-analysis 独立站）入口地址，默认 `https://stock.chaoswon.club`。
 - `VITE_BEST_WISHES_URL`：Starlit Gift（best-wishes 数字圣诞礼物单页）入口地址，默认 `https://best-wishes.chaoswon.club`。
 - `VITE_API_TARGET`：开发服务器 `/api`、`/fonts` 的代理目标，默认 `http://127.0.0.1:3010`。
-- 页面顶部历法信息来自 `/api/almanac`，接口不可用时显示上海时区的公历日期。字体从 `/fonts/zcoolkuaile.ttf` 加载，浏览器可回退到系统字体。
+- 页脚历法信息来自 `/api/almanac`，接口不可用时显示上海时区的公历日期。像素字标与标题使用 `/portal-static/jersey-10-latin.woff2`（Jersey 10），缺失时回退到系统字体。
 
 只开发个人站时，可使用线上公开历法和作品链接。
 

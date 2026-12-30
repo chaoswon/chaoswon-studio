@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useTheme } from '../site/useTheme';
 
 type TabId = 'plan' | 'sets' | 'body';
 
@@ -46,6 +47,8 @@ export function Suji() {
     };
   }, []);
 
+  useTheme();
+
   function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let nextIndex = index;
     if (event.key === 'ArrowRight') {
@@ -66,7 +69,7 @@ export function Suji() {
 
   return (
     <main className="fd-suji-wrap">
-      <a className="fd-portal-link fd-suji-back" href="/">
+      <a className="fd-suji-back" href="/">
         <span aria-hidden="true">←</span> 返回作品目录
       </a>
 
@@ -75,7 +78,7 @@ export function Suji() {
           <div className="fd-suji-brand">
             <img className="fd-work-icon" src="/portal-static/suji.png" alt="" />
             <div>
-              <h1 className="fd-suji-title fd-cute">塑迹</h1>
+              <h1 className="fd-suji-title">塑迹</h1>
               <p className="fd-suji-sub">Suji · 健身记录</p>
             </div>
           </div>
