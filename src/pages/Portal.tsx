@@ -293,7 +293,7 @@ export function Portal() {
                         ))}
                       </div>
                       {href && (
-                        <a className="fd-work-link" href={href}>
+                        <a className="fd-work-link" href={href} target="_blank" rel="noreferrer">
                           <span>{work.actionLabel || '打开作品'}</span>
                           <ArrowUpRightIcon />
                         </a>
