@@ -75,6 +75,7 @@ export const SITE_PROFILE: SiteProfile = {
       status: 'live',
       tags: ['数字礼物', '照片贺卡', '手势互动'],
       href: '/best-wishes',
+      icon: '/portal-static/best-wishes.svg',
       actionLabel: '打开礼物',
     },
     {

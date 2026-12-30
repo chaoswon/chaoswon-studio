@@ -143,7 +143,12 @@ describe('Personal Portal (WF-20261229-site-desktop)', () => {
     expect(within(card!).getByText('数字礼物')).toBeInTheDocument();
     expect(within(card!).getByText('照片贺卡')).toBeInTheDocument();
     expect(within(card!).getByText('手势互动')).toBeInTheDocument();
-    expect(within(card!).queryByRole('img')).not.toBeInTheDocument();
+    expect(within(card!).getByRole('img', { name: 'Starlit Gift 图标' })).toHaveAttribute(
+      'src',
+      '/portal-static/best-wishes.svg',
+    );
+    expect(giftHeading).toHaveClass('fd-work-title');
+    expect(giftHeading).not.toHaveClass('fd-work-title-muted');
     expect(within(card!).getByRole('link', { name: '打开礼物' })).toHaveAttribute(
       'href',
       'https://best-wishes.chaoswon.club',

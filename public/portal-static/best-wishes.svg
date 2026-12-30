@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Starlit Gift</title>
+  <desc id="desc">A gold gift box under a starry sky</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2730"/>
+      <stop offset="1" stop-color="#173e42"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7d98a"/>
+      <stop offset="1" stop-color="#d59a47"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#night)"/>
+  <circle cx="16" cy="17" r="1.5" fill="#f7d98a"/>
+  <circle cx="48" cy="13" r="1" fill="#f7d98a"/>
+  <circle cx="52" cy="27" r="1.4" fill="#9de1c5"/>
+  <path d="m31 11 1.5 4.2 4.2 1.5-4.2 1.5L31 22l-1.5-4.8-4.2-1.5 4.2-1.5Z" fill="#f7d98a"/>
+  <path d="M14 31h36v20H14z" fill="url(#gold)"/>
+  <path d="M12 27h40v9H12z" fill="#efb95f"/>
+  <path d="M28 27h8v24h-8z" fill="#f8e5aa"/>
+  <path d="M18 27c-5-1-6-7-2-9 5-2 11 4 16 9-5-1-10 1-14 0Zm28 0c5-1 6-7 2-9-5-2-11 4-16 9 5-1 10 1 14 0Z" fill="#f7d98a"/>
+  <path d="M31 51v3" stroke="#f7d98a" stroke-width="2" stroke-linecap="round"/>
+</svg>
