@@ -76,7 +76,7 @@ describe('Personal Portal (WF-20261229-site-desktop)', () => {
       'href',
       'https://stock.chaoswon.club',
     );
-    expect(screen.getByText('已上线 4 项')).toBeInTheDocument();
+    expect(screen.getByText('已上线 5 项')).toBeInTheDocument();
   });
 
   it('falls back to local Shanghai solar date when /api/almanac fails', async () => {
@@ -120,9 +120,9 @@ describe('Personal Portal (WF-20261229-site-desktop)', () => {
     expect(within(card!).getByRole('link', { name: '查看塑迹' })).toHaveAttribute('href', '/suji');
 
     const workHeadings = screen.getAllByRole('heading', { level: 3 }).map((node) => node.textContent);
-    expect(workHeadings).toEqual(['FancyDays', '仙女座量化终端', '塑迹', 'Starlit Gift', '下一个作品']);
+    expect(workHeadings).toEqual(['FancyDays', '仙女座量化终端', '塑迹', 'Starlit Gift', 'CCFingerprint', '下一个作品']);
     expect(screen.getByText('筹备中')).toBeInTheDocument();
-    expect(screen.getByText('已上线 4 项')).toBeInTheDocument();
+    expect(screen.getByText('已上线 5 项')).toBeInTheDocument();
   });
 
   it('renders the live Starlit Gift card after suji with its external gift URL, tags and live count', async () => {
@@ -153,7 +153,40 @@ describe('Personal Portal (WF-20261229-site-desktop)', () => {
       'href',
       'https://best-wishes.chaoswon.club',
     );
-    expect(screen.getByText('已上线 4 项')).toBeInTheDocument();
+    expect(screen.getByText('已上线 5 项')).toBeInTheDocument();
+  });
+
+  it('renders the live CCFingerprint card after Starlit Gift with its external panel URL, tags and live count', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
+      const url = String(input);
+      if (url.includes('/api/almanac')) return jsonResponse(SAMPLE_ALMANAC);
+      return jsonResponse({});
+    });
+
+    render(<App />);
+
+    const giftHeading = screen.getByRole('heading', { name: 'Starlit Gift' });
+    const fpHeading = screen.getByRole('heading', { name: 'CCFingerprint' });
+    const card = fpHeading.closest('article');
+    expect(card).not.toBeNull();
+    expect(card).toHaveClass('fd-work-row-live');
+    expect(
+      giftHeading.compareDocumentPosition(fpHeading) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(within(card!).getByText('AI 模型指纹检测')).toBeInTheDocument();
+    expect(within(card!).getByText('已上线')).toBeInTheDocument();
+    expect(within(card!).getByText('模型指纹')).toBeInTheDocument();
+    expect(within(card!).getByText('降级监控')).toBeInTheDocument();
+    expect(within(card!).getByText('Web 工作台')).toBeInTheDocument();
+    expect(within(card!).getByRole('img', { name: 'CCFingerprint 图标' })).toHaveAttribute(
+      'src',
+      '/portal-static/ccfingerprint.svg',
+    );
+    expect(within(card!).getByRole('link', { name: '打开面板' })).toHaveAttribute(
+      'href',
+      'https://llm.chaoswon.club',
+    );
+    expect(screen.getByText('已上线 5 项')).toBeInTheDocument();
   });
 
   it.each(['/suji', '/suji/'])(

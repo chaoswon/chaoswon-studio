@@ -16,6 +16,9 @@ export default defineConfig(({ mode }) => ({
     __BEST_WISHES_URL__: JSON.stringify(
       process.env.VITE_BEST_WISHES_URL || 'https://best-wishes.chaoswon.club',
     ),
+    __CCFINGERPRINT_URL__: JSON.stringify(
+      process.env.VITE_CCFINGERPRINT_URL || 'https://llm.chaoswon.club',
+    ),
   },
   build: {
     assetsDir: 'portal-assets',

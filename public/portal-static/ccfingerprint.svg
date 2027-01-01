@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">CCFingerprint</title>
+  <desc id="desc">Cyan concentric fingerprint arcs above a row of signal bars on a deep navy tile</desc>
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2540"/>
+      <stop offset="1" stop-color="#193c66"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#60c5ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#60c5ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#navy)"/>
+  <rect width="64" height="64" rx="16" fill="url(#glow)"/>
+
+  <!-- fingerprint ridges: nested arcs open at the bottom -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M30.16 31.62 A3.2 3.2 0 1 1 33.84 31.62" stroke="#a5e4ff" stroke-width="2.2"/>
+    <path d="M26.48 34.52 A7.8 7.8 0 1 1 37.52 34.52" stroke="#60c5ff" stroke-width="2.4"/>
+    <path d="M21.43 35.10 A12.2 12.2 0 1 1 42.57 35.10" stroke="#257de0" stroke-width="2.6"/>
+    <path d="M15.97 33.30 A16.6 16.6 0 1 1 48.03 33.30" stroke="#60c5ff" stroke-width="2.4"/>
+    <path d="M25.78 44.39 A16.6 16.6 0 0 1 19.28 39.67" stroke="#257de0" stroke-width="2.2"/>
+    <path d="M44.72 39.67 A16.6 16.6 0 0 1 38.22 44.39" stroke="#257de0" stroke-width="2.2"/>
+  </g>
+
+  <!-- signal bars -->
+  <g>
+    <rect x="18.5" y="54" width="3" height="4" rx="1.5" fill="#60c5ff" opacity="0.75"/>
+    <rect x="24.5" y="51" width="3" height="7" rx="1.5" fill="#60c5ff"/>
+    <rect x="30.5" y="53" width="3" height="5" rx="1.5" fill="#a5e4ff"/>
+    <rect x="36.5" y="49.5" width="3" height="8.5" rx="1.5" fill="#60c5ff"/>
+    <rect x="42.5" y="54" width="3" height="4" rx="1.5" fill="#60c5ff" opacity="0.75"/>
+  </g>
+</svg>

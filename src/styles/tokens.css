@@ -542,6 +542,16 @@ img {
   --card-season-ink: #ffffff;
 }
 
+.fd-work-card-ccfingerprint {
+  --card-bg: #d5ebf8;
+  --card-ink: #0f2942;
+  --card-muted: #35587a;
+  --card-pill-bg: rgba(15, 41, 66, 0.09);
+  --card-pill-ink: #1e4266;
+  --card-season-bg: #1c5ea8;
+  --card-season-ink: #ffffff;
+}
+
 .fd-work-cover {
   position: absolute;
   inset: 0;

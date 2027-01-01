@@ -6,11 +6,13 @@ import { shanghaiToday } from '../utils/date';
 
 declare const __STOCK_ANALYSIS_URL__: string;
 declare const __BEST_WISHES_URL__: string;
+declare const __CCFINGERPRINT_URL__: string;
 
 function resolveWorkHref(href: string): string {
   if (href === '/fancydays') return __FANCYDAYS_URL__;
   if (href === '/stock-analysis') return __STOCK_ANALYSIS_URL__;
   if (href === '/best-wishes') return __BEST_WISHES_URL__;
+  if (href === '/ccfingerprint') return __CCFINGERPRINT_URL__;
   return href;
 }
 
